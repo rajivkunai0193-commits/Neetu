@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff5ed">
+  <title>Happy Birthday!</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #38244f;
+      --pink: #ff668a;
+      --purple: #8053ce;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      padding: 24px 16px;
+      color: var(--ink);
+      font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse at 15% 15%, #ffe0e8 0, transparent 36%),
+        radial-gradient(ellipse at 85% 80%, #e5dcff 0, transparent 38%),
+        linear-gradient(145deg, #fff5ed, #fff9f1 50%, #f3edff);
+    }
+
+    #confetti {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .card {
+      position: relative;
+      width: min(100%, 560px);
+      padding: clamp(30px, 8vw, 56px) clamp(22px, 7vw, 54px) 38px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 30px;
+      background: rgba(255,255,255,.83);
+      box-shadow: 0 24px 70px rgba(85, 54, 112, .14), inset 0 1px 0 white;
+      backdrop-filter: blur(12px);
+      animation: arrive .8s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--purple);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .cake {
+      display: inline-block;
+      margin: 3px 0 8px;
+      font-size: clamp(58px, 15vw, 84px);
+      line-height: 1;
+      filter: drop-shadow(0 8px 8px #f7b4bf66);
+      animation: bob 2.4s ease-in-out infinite;
+    }
+
+    h1 {
+      margin: 0;
+      color: #593887;
+      font-size: clamp(2.25rem, 10vw, 4.3rem);
+      line-height: 1.02;
+      letter-spacing: -.055em;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--pink);
+    }
+
+    .name {
+      margin: 15px 0 0;
+      font-size: clamp(1.2rem, 5vw, 1.65rem);
+      font-weight: 750;
+    }
+
+    .message {
+      max-width: 390px;
+      margin: 16px auto 25px;
+      color: #756980;
+      font-size: clamp(.98rem, 3.6vw, 1.08rem);
+      line-height: 1.7;
+    }
+
+    .wish {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 50px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(100deg, #ff668a, #bd67c8);
+      font: inherit;
+      font-weight: 800;
+      box-shadow: 0 9px 22px #d664aa44;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .wish:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 27px #d664aa55;
+    }
+
+    .wish:active { transform: translateY(0) scale(.98); }
+
+    .wish:focus-visible {
+      outline: 3px solid #5a3787;
+      outline-offset: 4px;
+    }
+
+    .footer {
+      margin: 23px 0 0;
+      color: #ab9fb5;
+      font-size: .82rem;
+    }
+
+    .sparkle {
+      position: absolute;
+      color: #ffc04e;
+      font-size: 24px;
+      animation: twinkle 2s ease-in-out infinite;
+    }
+
+    .s1 { left: 9%; top: 20%; }
+    .s2 { right: 9%; top: 30%; animation-delay: .7s; }
+    .s3 { right: 15%; bottom: 13%; animation-delay: 1.2s; }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(18px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: .45; transform: scale(.8) rotate(0); }
+      50% { opacity: 1; transform: scale(1.15) rotate(20deg); }
+    }
+
+    @media (max-width: 380px) {
+      body { padding: 14px 12px; }
+      .card { border-radius: 24px; }
+      .message { line-height: 1.55; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <main class="card">
+    <span class="sparkle s1" aria-hidden="true">✦</span>
+    <span class="sparkle s2" aria-hidden="true">✧</span>
+    <span class="sparkle s3" aria-hidden="true">✦</span>
+
+    <p class="eyebrow">A little celebration for you</p>
+    <div class="cake" aria-hidden="true">🎂</div>
+    <h1>Happy <span>Birthday!</span></h1>
+    <p class="name">Dear Birthday Star ✨</p>
+
+    <p class="message">
+      May your day be filled with big smiles, sweet surprises, and all the
+      little things that make you happiest. Here’s to a wonderful year ahead!
+    </p>
+
+    <button class="wish" id="celebrate" type="button">
+      <span aria-hidden="true">🎉</span> Celebrate again
+    </button>
+
+    <p class="footer">Made with love &amp; a little extra sparkle</p>
+  </main>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      const colors = [
+        '#ff668a', '#ffc04e', '#8053ce',
+        '#48c9b0', '#ff8b5e', '#78a7ff'
+      ];
+
+      let pieces = [];
+      let frame = 0;
+      let raf = 0;
+      const reducedMotion =
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(innerWidth * dpr);
+        canvas.height = Math.round(innerHeight * dpr);
+        canvas.style.width = innerWidth + 'px';
+        canvas.style.height = innerHeight + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function burst() {
+        resize();
+
+        pieces = Array.from(
+          { length: innerWidth < 600 ? 100 : 170 },
+          () => ({
+            x: Math.random() * innerWidth,
+            y: -20 - Math.random() * innerHeight * .7,
+            w: 5 + Math.random() * 7,
+            h: 7 + Math.random() * 8,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            speed: 2 + Math.random() * 4,
+            drift: (Math.random() - .5) * 2.2,
+            spin: Math.random() * Math.PI,
+            turn: (Math.random() - .5) * .12
+          })
+        );
+
+        frame = 0;
+        cancelAnimationFrame(raf);
+
+        if (reducedMotion) {
+          ctx.clearRect(0, 0, innerWidth, innerHeight);
+          return;
+        }
+
+        animate();
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+        for (const p of pieces) {
+          p.y += p.speed;
+          p.x += p.drift;
+          p.spin += p.turn;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.spin);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+
+        frame++;
+
+        if (frame < 240 && pieces.some(p => p.y < innerHeight + 20)) {
+          raf = requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, innerWidth, innerHeight);
+        }
+      }
+
+      window.addEventListener('resize', resize, { passive: true });
+      document.getElementById('celebrate').addEventListener('click', burst);
+
+      resize();
+      burst();
+    })();
+  </script>
+</body>
+</html>
